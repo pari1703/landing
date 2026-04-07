@@ -1,0 +1,242 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f8f8f8;
+  color: #333;
+}
+
+/* NAVBAR */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 50px;
+  background: white;
+}
+
+.navbar nav a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #444;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* BUTTONS */
+.btn-primary {
+  background: #ff7a5c;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  background: #ffe0a3;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  padding: 60px 50px;
+  align-items: center;
+}
+
+.hero-text {
+  max-width: 500px;
+}
+
+.hero-text h1 {
+  font-size: 40px;
+  margin-bottom: 15px;
+}
+
+.hero-text span {
+  color: #3bb19b;
+}
+
+.hero-text p {
+  margin-bottom: 20px;
+}
+
+.buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.hero-images img {
+  width: 220px;
+  border-radius: 20px;
+  margin-left: 15px;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  gap: 20px;
+  padding: 40px 50px;
+}
+
+.card {
+  background: #a0d7c7;
+  padding: 30px;
+  border-radius: 20px;
+  flex: 1;
+  text-align: center;
+}
+
+.card.large {
+  flex: 2;
+  background: #c8b6e2;
+}
+
+/* CTA */
+.cta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 60px 50px;
+  background: linear-gradient(to right, #c8b6e2, #b6e2d3);
+  border-radius: 20px;
+  margin: 40px;
+}
+
+.cta-text {
+  max-width: 500px;
+}
+
+.cta-text h2 {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.cta-text p {
+  margin-bottom: 20px;
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+}
+
+.form input {
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+}
+
+.form button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 20px;
+  background: #ffd166;
+  cursor: pointer;
+}
+
+.cta-image img {
+  width: 300px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero, .cta {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .stats {
+    flex-direction: column;
+  }
+
+  .form {
+    flex-direction: column;
+  }
+}
+/* ===== ANIMATIONS ===== */
+
+/* Fade-in animation */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.fade-in.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Floating animation for images */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+.hero-images img {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Button hover */
+button {
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+/* Card hover effect */
+.card {
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+}
+
+/* Image hover zoom */
+.hero-images img:hover,
+.cta-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Form input focus */
+.form input:focus {
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  transform: scale(1.02);
+}
+
+/* CTA glow effect */
+.cta {
+  animation: fadeCTA 1.5s ease;
+}
+
+@keyframes fadeCTA {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
